@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FL Studio Mastery — a free interactive 12-week course that teaches you how to use FL Studio, record, mix, and master like a professional. Tools and technique only; your creativity stays yours." />
+  <meta name="theme-color" content="#0e0f13" />
+  <title>FL Studio Mastery — Interactive Producer's Course</title>
+  <!-- Inline SVG emoji favicon so there are no extra asset requests -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- ============================ APP SHELL ============================ -->
+  <div id="shell" class="shell">
+
+    <!-- ---------- Sidebar ---------- -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">🎛️</span>
+        <span class="brand__text">FL Studio<strong>Mastery</strong></span>
+      </div>
+
+      <nav class="nav" id="primary-nav">
+        <a class="nav__link" href="#/dashboard" data-route="dashboard"><span class="nav__ico">◧</span> Dashboard</a>
+        <a class="nav__link" href="#/curriculum" data-route="curriculum"><span class="nav__ico">▤</span> Curriculum</a>
+        <a class="nav__link" href="#/skilltree" data-route="skilltree"><span class="nav__ico">⊹</span> Skill Tree</a>
+        <a class="nav__link" href="#/practice" data-route="practice"><span class="nav__ico">◷</span> Practice Tracker</a>
+        <a class="nav__link" href="#/notes" data-route="notes"><span class="nav__ico">✎</span> Notes &amp; Journal</a>
+        <a class="nav__link" href="#/faq" data-route="faq"><span class="nav__ico">?</span> FAQ</a>
+        <a class="nav__link" href="#/glossary" data-route="glossary"><span class="nav__ico">≣</span> Knowledge Base</a>
+        <a class="nav__link" href="#/achievements" data-route="achievements"><span class="nav__ico">★</span> Achievements</a>
+      </nav>
+
+      <div class="sidebar__foot">
+        <div class="creative-freedom" title="This course teaches tools and technique only.">
+          <strong>Creative Freedom</strong>
+          <span>We teach the tools. The music is 100% yours — no genres, chords, or sounds prescribed.</span>
+        </div>
+        <button class="btn btn--ghost btn--block" id="reset-progress" type="button">Reset all progress</button>
+      </div>
+    </aside>
+
+    <!-- ---------- Main column ---------- -->
+    <div class="main">
+      <!-- Top bar -->
+      <header class="topbar">
+        <button class="iconbtn topbar__menu" id="menu-toggle" aria-label="Toggle menu" type="button">☰</button>
+
+        <div class="topbar__title" id="topbar-title">Dashboard</div>
+
+        <div class="topbar__stats">
+          <!-- Study timer -->
+          <div class="timer" id="timer" title="Study session timer">
+            <button class="iconbtn timer__btn" id="timer-toggle" aria-label="Start or pause study timer" type="button">▶</button>
+            <span class="timer__display" id="timer-display">00:00:00</span>
+          </div>
+
+          <!-- Streak -->
+          <div class="chip chip--streak" id="streak-chip" title="Daily learning streak">
+            <span class="chip__ico">🔥</span><span id="streak-count">0</span>
+          </div>
+
+          <!-- Level + XP -->
+          <div class="levelchip" id="level-chip" title="Your mastery level and XP">
+            <div class="levelchip__ring" id="xp-ring">
+              <svg viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="ring__bg" cx="22" cy="22" r="18"></circle>
+                <circle class="ring__fg" id="xp-ring-fg" cx="22" cy="22" r="18"></circle>
+              </svg>
+              <span class="levelchip__lvl" id="level-num">1</span>
+            </div>
+            <div class="levelchip__meta">
+              <strong id="level-title">Novice</strong>
+              <span id="xp-label">0 XP</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- View mount point -->
+      <main id="app" class="view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Scrim for mobile sidebar -->
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- Toast + modal hosts (populated by JS) -->
+  <div class="toast-host" id="toast-host" aria-live="polite" aria-atomic="false"></div>
+  <div class="modal-host" id="modal-host" hidden></div>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
